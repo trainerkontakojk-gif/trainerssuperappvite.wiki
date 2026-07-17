@@ -1,0 +1,107 @@
+# 🚢 Deployment
+
+## Service Architecture
+
+```
+                    ┌──────────────────┐
+                    │   Supabase        │
+                    │  (DB + Auth)      │
+                    └────────┬─────────┘
+                             │
+           ┌──────────────────┼──────────────────┐
+           │                  │                  │
+    ┌──────▼──────┐   ┌──────▼──────┐   ┌──────▼──────┐
+    │  apps/web   │   │  apps/api   │   │ apps/telefun │
+    │  Vite SPA   │──▶│  Hono HTTP  │   │ WS Server    │
+    │  (Railway/  │   │  (Railway)  │   │ (Railway)    │
+    │   Vercel)   │   │             │   │              │
+    └─────────────┘   └─────────────┘   └─────────────┘
+```
+
+## Service Overview
+
+| Service        | Deploy Target (Primary) | Deploy Target (Alt) | Build Command              | Start Command              |
+| -------------- | ----------------------- | ------------------- | -------------------------- | -------------------------- |
+| `apps/web`     | Railway                 | **Vercel**          | `pnpm run build:web`       | `pnpm run start:web`       |
+| `apps/api`     | Railway                 | Railway             | `pnpm run build:api`       | `pnpm run start:api`       |
+| `apps/telefun` | Railway                 | Railway             | `pnpm run build:telefun`   | `pnpm run start:telefun`   |
+
+## Railway Deployment
+
+### Service Settings
+
+| Setting          | Web                  | API                  | Telefun                  |
+| ---------------- | -------------------- | -------------------- | ------------------------ |
+| Root Directory   | repo root            | repo root            | repo root                |
+| Build Command    | `pnpm run build:web` | `pnpm run build:api` | `pnpm run build:telefun` |
+| Start Command    | `pnpm run start:web` | `pnpm run start:api` | `pnpm run start:telefun` |
+| Healthcheck Path | `/`                  | `/api/health`        | `/health`                |
+
+### Environment Variables
+
+#### Web Service (wajib sebelum build)
+
+| Variable                 | Contoh                                   |
+| ------------------------ | ---------------------------------------- |
+| `VITE_SUPABASE_URL`      | `https://project.supabase.co`            |
+| `VITE_SUPABASE_ANON_KEY` | `eyJ...`                                 |
+| `VITE_API_URL`           | `https://api-url.up.railway.app/api/v1`  |
+| `VITE_TELEFUN_WS_URL`    | `wss://telefun-url.up.railway.app`       |
+
+> **⚠️ VITE_API_URL harus suffix `/api/v1`** — tanpanya request akan 404.
+
+#### API Service
+
+| Variable                    | Catatan                                       |
+| --------------------------- | --------------------------------------------- |
+| `SUPABASE_URL`              |                                               |
+| `SUPABASE_SERVICE_ROLE_KEY` |                                               |
+| `GEMINI_API_KEY`            |                                               |
+| `OPENROUTER_API_KEY`        |                                               |
+| `DEEPSEEK_API_KEY`          | Opsional                                      |
+| `ALLOWED_ORIGINS`           | Wajib — CORS origin list                      |
+| `NODE_ENV=production`       | **Wajib** — tanpa ini CORS fallback ke localhost |
+
+#### Telefun Service
+
+| Variable                    | Catatan                                |
+| --------------------------- | -------------------------------------- |
+| `SUPABASE_URL`              | Supabase project URL                   |
+| `SUPABASE_ANON_KEY`         | Anon key                               |
+| `SUPABASE_SERVICE_ROLE_KEY` | Service role key                       |
+| `GEMINI_API_KEY`            |                                        |
+| `ALLOWED_ORIGINS`           | Web URL                                |
+
+## Vercel Deployment (Backup Frontend)
+
+Web (`apps/web`) dapat dideploy ke Vercel sebagai backup frontend. API dan Telefun tetap di Railway.
+
+### Konfigurasi
+
+| Setting           | Value                                                  |
+| ----------------- | ------------------------------------------------------ |
+| Framework Preset  | Other                                                  |
+| Build Command     | `pnpm -w run build:web`                                |
+| Output Directory  | `apps/web/dist`                                        |
+| Node.js Version   | **22.x**                                               |
+| Production Branch | `main`                                                 |
+
+**Environment Variables** di Vercel: hanya `VITE_*` vars (API keys jangan disertakan).
+
+## Smoke Tests
+
+```bash
+# Railway Web healthcheck
+node scripts/deployment/railway-web-healthcheck-smoke.mjs
+
+# Telefun smoke test
+WEB_URL=https://<web-domain>.up.railway.app \
+API_URL=https://<api-domain>.up.railway.app/api/v1 \
+TELEFUN_WS_URL=wss://<telefun-domain>.up.railway.app \
+node scripts/deployment/telefun-railway-smoke.mjs
+```
+
+## Referensi
+
+- Source: [`docs/deployment.md`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/docs/deployment.md) — panduan deploy lengkap
+- `scripts/deployment/` di source repo — utility scripts

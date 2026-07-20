@@ -103,7 +103,7 @@ node scripts/deployment/telefun-railway-smoke.mjs
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[Getting-Started|🚀 Getting Started]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]] • [[Security-and-Access|🔐 Security & Access]]
+[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[Getting-Started|🚀 Getting Started]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]] • [[Security-and-Access|🔐 Security & Access]]
 
 ## Referensi
 

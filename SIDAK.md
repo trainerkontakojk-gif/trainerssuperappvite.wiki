@@ -120,7 +120,7 @@ Halaman `/sidak/agents/:id` menampilkan rail quickview dengan 3 segmen:
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[Modules|📦 Modules]] • [[KETIK|💬 KETIK]] • [[Telefun|📞 Telefun]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]]
+[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[Modules|📦 Modules]] • [[KETIK|💬 KETIK]] • [[Telefun|📞 Telefun]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]]
 
 ## Referensi
 

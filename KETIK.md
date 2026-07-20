@@ -96,7 +96,7 @@ Status saat dokumentasi ini diperbarui: implementasi ada di working tree dan **b
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[Modules|📦 Modules]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]] • [[SIDAK|📊 SIDAK]]
+[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[Modules|📦 Modules]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]] • [[SIDAK|📊 SIDAK]]
 
 ## Referensi Kanonik
 

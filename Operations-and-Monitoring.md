@@ -70,7 +70,7 @@ Modul audit log di `/dashboard/activities`:
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[KETIK|💬 KETIK]] • [[SIDAK|📊 SIDAK]] • [[Telefun|📞 Telefun]] • [[Deployment|🚢 Deployment]] • [[Database|🗄️ Database]]
+[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[KETIK|💬 KETIK]] • [[SIDAK|📊 SIDAK]] • [[Telefun|📞 Telefun]] • [[Deployment|🚢 Deployment]] • [[Database|🗄️ Database]]
 
 ## Referensi
 

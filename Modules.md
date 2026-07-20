@@ -78,7 +78,7 @@ Pusat informasi untuk semua role.
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[KETIK|💬 KETIK]] • [[Telefun|📞 Telefun]] • [[SIDAK|📊 SIDAK]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]]
+[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[KETIK|💬 KETIK]] • [[Telefun|📞 Telefun]] • [[SIDAK|📊 SIDAK]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]]
 
 ## Referensi
 

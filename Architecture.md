@@ -71,7 +71,7 @@ docs/                       # Dokumentasi teknis
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[Getting-Started|🚀 Getting Started]] • [[Database|🗄️ Database]] • [[Deployment|🚢 Deployment]] • [[Security-and-Access|🔐 Security & Access]]
+[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[Getting-Started|🚀 Getting Started]] • [[Database|🗄️ Database]] • [[Deployment|🚢 Deployment]] • [[Security-and-Access|🔐 Security & Access]]
 
 ## Referensi
 

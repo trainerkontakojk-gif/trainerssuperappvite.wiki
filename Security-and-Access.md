@@ -68,7 +68,7 @@ Lihat [[Database]] untuk detail RLS matrix dan explicit grants.
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[Database|🗄️ Database]] • [[Deployment|🚢 Deployment]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]]
+[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[Database|🗄️ Database]] • [[Deployment|🚢 Deployment]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]]
 
 ## Referensi
 

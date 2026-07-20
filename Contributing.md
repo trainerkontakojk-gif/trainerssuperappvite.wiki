@@ -58,7 +58,7 @@ Setiap AI agent WAJIB mengikuti workflow kanonik di [`AGENT_WORKFLOW.md`](https:
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[Deployment|🚢 Deployment]] • [[Getting-Started|🚀 Getting Started]] • [[Architecture|🏗️ Architecture]]
+[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[Deployment|🚢 Deployment]] • [[Getting-Started|🚀 Getting Started]] • [[Architecture|🏗️ Architecture]]
 
 ## Referensi
 

@@ -103,7 +103,7 @@ trainerssuperappvite/
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[Architecture|🏗️ Architecture]] • [[Modules|📦 Modules]] • [[Deployment|🚢 Deployment]]
+[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[Architecture|🏗️ Architecture]] • [[Modules|📦 Modules]] • [[Deployment|🚢 Deployment]]
 
 ## Referensi
 

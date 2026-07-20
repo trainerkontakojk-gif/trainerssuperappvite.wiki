@@ -101,7 +101,7 @@ Semua schema dikelola di `supabase/migrations/` (44 file, fully idempotent):
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[Security-and-Access|🔐 Security & Access]] • [[Deployment|🚢 Deployment]]
+[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[Security-and-Access|🔐 Security & Access]] • [[Deployment|🚢 Deployment]]
 
 ## Referensi
 

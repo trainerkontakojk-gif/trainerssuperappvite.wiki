@@ -96,7 +96,7 @@ Status saat dokumentasi ini diperbarui: implementasi ada di working tree dan **b
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[Modules|📦 Modules]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]] • [[SIDAK|📊 SIDAK]]
+[🏠 Home](/trainerkontakojk-gif/trainerssuperappvite/wiki/Home) • [📖 Wiki Navigasi](/trainerkontakojk-gif/trainerssuperappvite/wiki/Wiki-Navigasi) • [📦 Modules](/trainerkontakojk-gif/trainerssuperappvite/wiki/Modules) • [📈 Operations & Monitoring](/trainerkontakojk-gif/trainerssuperappvite/wiki/Operations-and-Monitoring) • [📊 SIDAK](/trainerkontakojk-gif/trainerssuperappvite/wiki/SIDAK)
 
 ## Referensi Kanonik
 

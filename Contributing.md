@@ -46,7 +46,7 @@ Untuk perubahan yang menyentuh scoring atau agregasi SIDAK, **wajib** membaca:
 
 ## Deployment
 
-Lihat [[Deployment]] untuk panduan deploy ke Railway dan Vercel.
+Lihat [🚢 Deployment](/trainerkontakojk-gif/trainerssuperappvite/wiki/Deployment) untuk panduan deploy ke Railway dan Vercel.
 
 ## Agent Workflow
 
@@ -58,7 +58,7 @@ Setiap AI agent WAJIB mengikuti workflow kanonik di [`AGENT_WORKFLOW.md`](https:
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[Deployment|🚢 Deployment]] • [[Getting-Started|🚀 Getting Started]] • [[Architecture|🏗️ Architecture]]
+[🏠 Home](/trainerkontakojk-gif/trainerssuperappvite/wiki/Home) • [📖 Wiki Navigasi](/trainerkontakojk-gif/trainerssuperappvite/wiki/Wiki-Navigasi) • [🚢 Deployment](/trainerkontakojk-gif/trainerssuperappvite/wiki/Deployment) • [🚀 Getting Started](/trainerkontakojk-gif/trainerssuperappvite/wiki/Getting-Started) • [🏗️ Architecture](/trainerkontakojk-gif/trainerssuperappvite/wiki/Architecture)
 
 ## Referensi
 

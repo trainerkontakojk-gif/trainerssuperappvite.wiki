@@ -64,11 +64,11 @@ Saat user logout, marker `trainers_logout_guest_lock` ditulis ke localStorage un
 
 ## Database Security
 
-Lihat [[Database]] untuk detail RLS matrix dan explicit grants.
+Lihat [🗄️ Database](/trainerkontakojk-gif/trainerssuperappvite/wiki/Database) untuk detail RLS matrix dan explicit grants.
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[Database|🗄️ Database]] • [[Deployment|🚢 Deployment]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]]
+[🏠 Home](/trainerkontakojk-gif/trainerssuperappvite/wiki/Home) • [📖 Wiki Navigasi](/trainerkontakojk-gif/trainerssuperappvite/wiki/Wiki-Navigasi) • [🗄️ Database](/trainerkontakojk-gif/trainerssuperappvite/wiki/Database) • [🚢 Deployment](/trainerkontakojk-gif/trainerssuperappvite/wiki/Deployment) • [📈 Operations & Monitoring](/trainerkontakojk-gif/trainerssuperappvite/wiki/Operations-and-Monitoring)
 
 ## Referensi
 

@@ -105,7 +105,7 @@ Prompt konsumen hidup di **frontend** (`apps/web/`). Prompt awal dikirim sebagai
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[Modules|📦 Modules]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]] • [[Security-and-Access|🔐 Security & Access]]
+[🏠 Home](/trainerkontakojk-gif/trainerssuperappvite/wiki/Home) • [📖 Wiki Navigasi](/trainerkontakojk-gif/trainerssuperappvite/wiki/Wiki-Navigasi) • [📦 Modules](/trainerkontakojk-gif/trainerssuperappvite/wiki/Modules) • [📈 Operations & Monitoring](/trainerkontakojk-gif/trainerssuperappvite/wiki/Operations-and-Monitoring) • [🔐 Security & Access](/trainerkontakojk-gif/trainerssuperappvite/wiki/Security-and-Access)
 
 ## Referensi
 

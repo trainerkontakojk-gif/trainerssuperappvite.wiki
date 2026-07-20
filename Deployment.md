@@ -103,7 +103,7 @@ node scripts/deployment/telefun-railway-smoke.mjs
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[Getting-Started|🚀 Getting Started]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]] • [[Security-and-Access|🔐 Security & Access]]
+[🏠 Home](/trainerkontakojk-gif/trainerssuperappvite/wiki/Home) • [📖 Wiki Navigasi](/trainerkontakojk-gif/trainerssuperappvite/wiki/Wiki-Navigasi) • [🚀 Getting Started](/trainerkontakojk-gif/trainerssuperappvite/wiki/Getting-Started) • [📈 Operations & Monitoring](/trainerkontakojk-gif/trainerssuperappvite/wiki/Operations-and-Monitoring) • [🔐 Security & Access](/trainerkontakojk-gif/trainerssuperappvite/wiki/Security-and-Access)
 
 ## Referensi
 

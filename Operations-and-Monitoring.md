@@ -70,7 +70,7 @@ Modul audit log di `/dashboard/activities`:
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[KETIK|💬 KETIK]] • [[SIDAK|📊 SIDAK]] • [[Telefun|📞 Telefun]] • [[Deployment|🚢 Deployment]] • [[Database|🗄️ Database]]
+[🏠 Home](/trainerkontakojk-gif/trainerssuperappvite/wiki/Home) • [📖 Wiki Navigasi](/trainerkontakojk-gif/trainerssuperappvite/wiki/Wiki-Navigasi) • [💬 KETIK](/trainerkontakojk-gif/trainerssuperappvite/wiki/KETIK) • [📊 SIDAK](/trainerkontakojk-gif/trainerssuperappvite/wiki/SIDAK) • [📞 Telefun](/trainerkontakojk-gif/trainerssuperappvite/wiki/Telefun) • [🚢 Deployment](/trainerkontakojk-gif/trainerssuperappvite/wiki/Deployment) • [🗄️ Database](/trainerkontakojk-gif/trainerssuperappvite/wiki/Database)
 
 ## Referensi
 

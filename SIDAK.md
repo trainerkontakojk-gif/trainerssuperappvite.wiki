@@ -120,7 +120,7 @@ Halaman `/sidak/agents/:id` menampilkan rail quickview dengan 3 segmen:
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[Modules|📦 Modules]] • [[KETIK|💬 KETIK]] • [[Telefun|📞 Telefun]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]]
+[🏠 Home](/trainerkontakojk-gif/trainerssuperappvite/wiki/Home) • [📖 Wiki Navigasi](/trainerkontakojk-gif/trainerssuperappvite/wiki/Wiki-Navigasi) • [📦 Modules](/trainerkontakojk-gif/trainerssuperappvite/wiki/Modules) • [💬 KETIK](/trainerkontakojk-gif/trainerssuperappvite/wiki/KETIK) • [📞 Telefun](/trainerkontakojk-gif/trainerssuperappvite/wiki/Telefun) • [📈 Operations & Monitoring](/trainerkontakojk-gif/trainerssuperappvite/wiki/Operations-and-Monitoring)
 
 ## Referensi
 

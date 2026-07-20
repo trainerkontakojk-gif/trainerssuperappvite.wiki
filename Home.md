@@ -25,17 +25,17 @@ Trainers SuperApp adalah platform monorepo modern yang digunakan untuk:
 
 ## 🧭 Navigasi Cepat
 
-- [[Getting-Started|🚀 Getting Started]] — Setup lokal & env
-- [[Architecture|🏗️ Architecture]] — Struktur monorepo & data flow
-- [[Modules|📦 Modules]] — Fungsi setiap modul
-- [[KETIK|💬 KETIK]] — Simulasi chat AI, prompt contract, input bounds, dan review
-- [[SIDAK|📊 SIDAK]] — Logika scoring, ranking, forecasting
-- [[Telefun|📞 Telefun]] — Simulasi voice call
-- [[Database|🗄️ Database]] — Schema, RLS, security
-- [[Deployment|🚢 Deployment]] — Panduan deploy Railway & Vercel
-- [[Security-and-Access|🔐 Security & Access]] — Auth, RBAC, profile contract
-- [[Operations-and-Monitoring|📈 Operations & Monitoring]] — AI usage billing, monitoring
-- [[Contributing|🤝 Contributing]] — Panduan kontribusi
+- [🚀 Getting Started](/trainerkontakojk-gif/trainerssuperappvite/wiki/Getting-Started) — Setup lokal & env
+- [🏗️ Architecture](/trainerkontakojk-gif/trainerssuperappvite/wiki/Architecture) — Struktur monorepo & data flow
+- [📦 Modules](/trainerkontakojk-gif/trainerssuperappvite/wiki/Modules) — Fungsi setiap modul
+- [💬 KETIK](/trainerkontakojk-gif/trainerssuperappvite/wiki/KETIK) — Simulasi chat AI, prompt contract, input bounds, dan review
+- [📊 SIDAK](/trainerkontakojk-gif/trainerssuperappvite/wiki/SIDAK) — Logika scoring, ranking, forecasting
+- [📞 Telefun](/trainerkontakojk-gif/trainerssuperappvite/wiki/Telefun) — Simulasi voice call
+- [🗄️ Database](/trainerkontakojk-gif/trainerssuperappvite/wiki/Database) — Schema, RLS, security
+- [🚢 Deployment](/trainerkontakojk-gif/trainerssuperappvite/wiki/Deployment) — Panduan deploy Railway & Vercel
+- [🔐 Security & Access](/trainerkontakojk-gif/trainerssuperappvite/wiki/Security-and-Access) — Auth, RBAC, profile contract
+- [📈 Operations & Monitoring](/trainerkontakojk-gif/trainerssuperappvite/wiki/Operations-and-Monitoring) — AI usage billing, monitoring
+- [🤝 Contributing](/trainerkontakojk-gif/trainerssuperappvite/wiki/Contributing) — Panduan kontribusi
 
 ## 📋 Modul Inti Saat Ini
 

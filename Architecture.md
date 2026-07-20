@@ -71,7 +71,7 @@ docs/                       # Dokumentasi teknis
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[Getting-Started|🚀 Getting Started]] • [[Database|🗄️ Database]] • [[Deployment|🚢 Deployment]] • [[Security-and-Access|🔐 Security & Access]]
+[🏠 Home](/trainerkontakojk-gif/trainerssuperappvite/wiki/Home) • [📖 Wiki Navigasi](/trainerkontakojk-gif/trainerssuperappvite/wiki/Wiki-Navigasi) • [🚀 Getting Started](/trainerkontakojk-gif/trainerssuperappvite/wiki/Getting-Started) • [🗄️ Database](/trainerkontakojk-gif/trainerssuperappvite/wiki/Database) • [🚢 Deployment](/trainerkontakojk-gif/trainerssuperappvite/wiki/Deployment) • [🔐 Security & Access](/trainerkontakojk-gif/trainerssuperappvite/wiki/Security-and-Access)
 
 ## Referensi
 

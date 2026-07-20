@@ -16,7 +16,7 @@ Simulasi chat untuk melatih komunikasi tertulis.
 
 KETIK menerima maksimum **20.000 karakter per pesan** tanpa silent truncation. Jika total assembled prompt melebihi budget, hanya konteks provider yang dikompaksi dengan membuang pesan lama secara utuh; full history tetap dipertahankan untuk persistensi dan proses runtime lain.
 
-💬 Lihat halaman [[KETIK]] untuk prompt contract, input bounds, review lifecycle, dan verification snapshot.
+💬 Lihat halaman [💬 KETIK](/trainerkontakojk-gif/trainerssuperappvite/wiki/KETIK) untuk prompt contract, input bounds, review lifecycle, dan verification snapshot.
 
 ## 2. PDKT (Paham Dulu Kasih Tanggapan)
 
@@ -40,7 +40,7 @@ Simulasi panggilan suara dengan Gemini Live API.
 | **Akses**     | Admin dan Trainer saja                  |
 | **Teknis**    | WebSocket proxy → Gemini Live, JSON protocol, deterministic finalization |
 
-📞 Lihat halaman [[Telefun]] untuk detail lebih lanjut.
+📞 Lihat halaman [📞 Telefun](/trainerkontakojk-gif/trainerssuperappvite/wiki/Telefun) untuk detail lebih lanjut.
 
 ## 4. KTP / Profiler
 
@@ -64,7 +64,7 @@ Platform analytics kualitas QA.
 | **Fitur**     | Dashboard, Input Audit, Ranking, Forecast, Reports, Agent Detail |
 | **Teknis**    | Scoring engine di `apps/api/src/lib/scoring.ts`, 14 service sub-modules |
 
-📊 Lihat halaman [[SIDAK]] untuk detail scoring, ranking, dan quickview.
+📊 Lihat halaman [📊 SIDAK](/trainerkontakojk-gif/trainerssuperappvite/wiki/SIDAK) untuk detail scoring, ranking, dan quickview.
 
 ## 6. Unified Dashboard
 
@@ -78,7 +78,7 @@ Pusat informasi untuk semua role.
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[KETIK|💬 KETIK]] • [[Telefun|📞 Telefun]] • [[SIDAK|📊 SIDAK]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]]
+[🏠 Home](/trainerkontakojk-gif/trainerssuperappvite/wiki/Home) • [📖 Wiki Navigasi](/trainerkontakojk-gif/trainerssuperappvite/wiki/Wiki-Navigasi) • [💬 KETIK](/trainerkontakojk-gif/trainerssuperappvite/wiki/KETIK) • [📞 Telefun](/trainerkontakojk-gif/trainerssuperappvite/wiki/Telefun) • [📊 SIDAK](/trainerkontakojk-gif/trainerssuperappvite/wiki/SIDAK) • [📈 Operations & Monitoring](/trainerkontakojk-gif/trainerssuperappvite/wiki/Operations-and-Monitoring)
 
 ## Referensi
 

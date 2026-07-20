@@ -103,7 +103,7 @@ trainerssuperappvite/
 
 ## Navigasi Wiki
 
-[[Home|🏠 Home]] • [[Wiki-Navigasi|📖 Wiki Navigasi]] • [[Architecture|🏗️ Architecture]] • [[Modules|📦 Modules]] • [[Deployment|🚢 Deployment]]
+[🏠 Home](/trainerkontakojk-gif/trainerssuperappvite/wiki/Home) • [📖 Wiki Navigasi](/trainerkontakojk-gif/trainerssuperappvite/wiki/Wiki-Navigasi) • [🏗️ Architecture](/trainerkontakojk-gif/trainerssuperappvite/wiki/Architecture) • [📦 Modules](/trainerkontakojk-gif/trainerssuperappvite/wiki/Modules) • [🚢 Deployment](/trainerkontakojk-gif/trainerssuperappvite/wiki/Deployment)
 
 ## Referensi
 

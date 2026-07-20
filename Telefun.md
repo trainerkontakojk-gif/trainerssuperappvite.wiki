@@ -75,6 +75,21 @@ Deterministic finalization sequence:
 
 Status scoring: `succeeded`, `failed`, `skipped`.
 
+### Provider-Matched Scoring (2026-07-20)
+
+Penilaian kualitas suara kini **provider-matched** — evaluator dipilih menyesuaikan model live session:
+
+| Live model provider | Evaluator | Path |
+| --------------------|-----------|------|
+| `gpt-realtime-2.1` / `gpt-realtime-2.1-mini` | OpenAI (exact model) | API → internal endpoint Telefun → isolated GPT Realtime |
+| Gemini live / null / legacy | Gemini 3.5 Flash | API → `telefun-analysis.ts` (in-place) |
+
+- Routing key: kolom `telefun_model_id` di `telefun_history`.
+- API service **tidak** memegang `OPENAI_API_KEY` untuk scoring. API memanggil **internal endpoint** milik service Telefun (server-to-server, auth `TELEFUN_INTERNAL_TOKEN`).
+- Internal endpoint memuat **hanya** rekaman agen sesi *claimed* (`agent_recording_path`), lalu konversi FFmpeg → 24 kHz PCM16 mono, evaluasi via GPT Realtime terisolasi, validasi ke `TELEFUN_VOICE_ASSESSMENT_JSON_SCHEMA`, lalu persist `voice_quality_assessment` + `scoring_provider`.
+- **Fail-closed:** jika `TELEFUN_INTERNAL_TOKEN`/`TELEFUN_INTERNAL_URL` tidak ada → error permanen (job tidak di-reschedule diam-diam). Tidak ada Gemini fallback untuk sesi OpenAI.
+- Env: `TELEFUN_INTERNAL_URL` (hanya API), `TELEFUN_INTERNAL_TOKEN` (shared server-only, API + Telefun). Lihat `docs/deployment.md`.
+
 ## WebSocket Close-Code Mapping
 
 | Code | Makna                                       |

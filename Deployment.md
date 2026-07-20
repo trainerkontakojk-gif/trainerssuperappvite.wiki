@@ -61,6 +61,7 @@
 | `DEEPSEEK_API_KEY`          | Opsional                                      |
 | `ALLOWED_ORIGINS`           | Wajib — CORS origin list                      |
 | `NODE_ENV=production`       | **Wajib** — tanpa ini CORS fallback ke localhost |
+| `TELEFUN_INTERNAL_URL`      | **Wajib untuk provider-matched scoring** — private URL Railway service Telefun (`https://telefun-url.up.railway.app`) |
 
 #### Telefun Service
 
@@ -71,6 +72,9 @@
 | `SUPABASE_SERVICE_ROLE_KEY` | Service role key                       |
 | `GEMINI_API_KEY`            |                                        |
 | `ALLOWED_ORIGINS`           | Web URL                                |
+| `OPENAI_API_KEY`            | Wajib bila `TELEFUN_OPENAI_ENABLED=true` (hanya di Telefun, tidak ke API/browser) |
+| `TELEFUN_OPENAI_ENABLED`    | `true`/`false` — kill switch OpenAI live + scoring |
+| `TELEFUN_INTERNAL_TOKEN`    | **Wajib untuk provider-matched scoring** — shared server-only secret, nilai SAMA dengan API service, bukan `VITE_` |
 
 ## Vercel Deployment (Backup Frontend)
 

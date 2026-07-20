@@ -56,6 +56,10 @@ Setiap AI agent WAJIB mengikuti workflow kanonik di [`AGENT_WORKFLOW.md`](https:
 
 **Wiki hanya untuk discovery/navigation** — bukan source of truth. Update Wiki hanya jika summary, navigasi, atau kontrak publik Wiki berubah; tidak perlu jika Wiki hanya me-link ke docs kanonik.
 
+## Navigasi Wiki
+
+[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[Deployment|🚢 Deployment]] • [[Getting-Started|🚀 Getting Started]] • [[Architecture|🏗️ Architecture]]
+
 ## Referensi
 
 - [Source repo](https://github.com/trainerkontakojk-gif/trainerssuperappvite)

@@ -76,6 +76,10 @@ Pusat informasi untuk semua role.
 | **Fungsi**    | KPI, monitoring, user management        |
 | **Sub-pages** | access-approval, access-groups, activities, users |
 
+## Navigasi Wiki
+
+[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[KETIK|💬 KETIK]] • [[Telefun|📞 Telefun]] • [[SIDAK|📊 SIDAK]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]]
+
 ## Referensi
 
 - Source: [`docs/modules.md`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/docs/modules.md) — dokumentasi modul lengkap

@@ -66,6 +66,10 @@ Saat user logout, marker `trainers_logout_guest_lock` ditulis ke localStorage un
 
 Lihat [[Database]] untuk detail RLS matrix dan explicit grants.
 
+## Navigasi Wiki
+
+[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[Database|🗄️ Database]] • [[Deployment|🚢 Deployment]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]]
+
 ## Referensi
 
 - Source: [`docs/auth-rbac.md`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/docs/auth-rbac.md) — dokumentasi RBAC lengkap

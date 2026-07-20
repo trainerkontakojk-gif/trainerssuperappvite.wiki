@@ -68,6 +68,10 @@ Modul audit log di `/dashboard/activities`:
 - Delete (admin/trainer)
 - Mencakup SIDAK, Profiler, User Management
 
+## Navigasi Wiki
+
+[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[KETIK|💬 KETIK]] • [[SIDAK|📊 SIDAK]] • [[Telefun|📞 Telefun]] • [[Deployment|🚢 Deployment]] • [[Database|🗄️ Database]]
+
 ## Referensi
 
 - Source: [`docs/MONITORING_TOKEN_USAGE_BILLING.md`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/docs/MONITORING_TOKEN_USAGE_BILLING.md) — dokumentasi monitoring & billing

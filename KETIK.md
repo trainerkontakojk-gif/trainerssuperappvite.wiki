@@ -94,6 +94,10 @@ Perubahan limit dan prompt compaction diverifikasi pada working tree dengan:
 
 Status saat dokumentasi ini diperbarui: implementasi ada di working tree dan **belum di-commit atau di-push**.
 
+## Navigasi Wiki
+
+[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[Modules|📦 Modules]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]] • [[SIDAK|📊 SIDAK]]
+
 ## Referensi Kanonik
 
 - [`docs/ketik-system-prompt-audit.md`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/docs/ketik-system-prompt-audit.md) — audit, remediation, limit, dan prompt budget

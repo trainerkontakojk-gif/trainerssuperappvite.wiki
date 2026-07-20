@@ -101,6 +101,10 @@ TELEFUN_WS_URL=wss://<telefun-domain>.up.railway.app \
 node scripts/deployment/telefun-railway-smoke.mjs
 ```
 
+## Navigasi Wiki
+
+[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[Getting-Started|🚀 Getting Started]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]] • [[Security-and-Access|🔐 Security & Access]]
+
 ## Referensi
 
 - Source: [`docs/deployment.md`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/docs/deployment.md) — panduan deploy lengkap

@@ -103,6 +103,10 @@ Prompt konsumen hidup di **frontend** (`apps/web/`). Prompt awal dikirim sebagai
 - `maxCallDuration` hanya timer aplikasi; AI tidak menerima durasi total.
 - Voice dipilih runtime berdasarkan gender persona, bukan hardcode settings.
 
+## Navigasi Wiki
+
+[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[Modules|📦 Modules]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]] • [[Security-and-Access|🔐 Security & Access]]
+
 ## Referensi
 
 - **Dokumentasi kanonik:** [`docs/telefun.md`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/docs/telefun.md) — dokumentasi Telefun lengkap (arsitektur, struktur file, behavior, prompt, API, env)

@@ -118,6 +118,10 @@ Halaman `/sidak/agents/:id` menampilkan rail quickview dengan 3 segmen:
 - Narasi AI via Gemini 3.1 Flash Lite (temperature 0.3)
 - Toggle visibility tanpa hapus snapshot
 
+## Navigasi Wiki
+
+[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[Modules|📦 Modules]] • [[KETIK|💬 KETIK]] • [[Telefun|📞 Telefun]] • [[Operations-and-Monitoring|📈 Operations & Monitoring]]
+
 ## Referensi
 
 - Source: [`docs/SIDAK_LOGIC_AND_SCORING.md`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/docs/SIDAK_LOGIC_AND_SCORING.md) — dokumentasi scoring lengkap

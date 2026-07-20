@@ -69,6 +69,10 @@ docs/                       # Dokumentasi teknis
 - **Soft-delete Exclusion**: Semua query SIDAK mengecualikan profile soft-deleted
 - **AI Logging**: Semua AI calls dicatat wajib ke `ai_usage_logs`
 
+## Navigasi Wiki
+
+[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[Getting-Started|🚀 Getting Started]] • [[Database|🗄️ Database]] • [[Deployment|🚢 Deployment]] • [[Security-and-Access|🔐 Security & Access]]
+
 ## Referensi
 
 - Source: [`docs/architecture.md`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/docs/architecture.md) — dokumentasi arsitektur lengkap

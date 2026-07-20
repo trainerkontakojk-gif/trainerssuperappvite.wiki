@@ -101,6 +101,10 @@ trainerssuperappvite/
 └── scripts/          # Utility scripts
 ```
 
+## Navigasi Wiki
+
+[[Home|🏠 Home]] • [[_Sidebar|📖 Navigasi Wiki]] • [[Architecture|🏗️ Architecture]] • [[Modules|📦 Modules]] • [[Deployment|🚢 Deployment]]
+
 ## Referensi
 
 - [Dokumentasi Lengkap](https://github.com/trainerkontakojk-gif/trainerssuperappvite/tree/main/docs) di source repo

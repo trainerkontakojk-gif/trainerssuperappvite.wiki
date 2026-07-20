@@ -2,18 +2,18 @@
 
 **Trainers SuperApp**
 
-- [[Home|🏠 Home]]
-- [[Getting-Started|🚀 Getting Started]]
-- [[Architecture|🏗️ Architecture]]
-- [[Modules|📦 Modules]]
-- [[KETIK|💬 KETIK]]
-- [[SIDAK|📊 SIDAK]]
-- [[Telefun|📞 Telefun]]
-- [[Database|🗄️ Database]]
-- [[Deployment|🚢 Deployment]]
-- [[Security-and-Access|🔐 Security & Access]]
-- [[Operations-and-Monitoring|📈 Operations & Monitoring]]
-- [[Contributing|🤝 Contributing]]
+- [🏠 Home](/trainerkontakojk-gif/trainerssuperappvite/wiki/Home)
+- [🚀 Getting Started](/trainerkontakojk-gif/trainerssuperappvite/wiki/Getting-Started)
+- [🏗️ Architecture](/trainerkontakojk-gif/trainerssuperappvite/wiki/Architecture)
+- [📦 Modules](/trainerkontakojk-gif/trainerssuperappvite/wiki/Modules)
+- [💬 KETIK](/trainerkontakojk-gif/trainerssuperappvite/wiki/KETIK)
+- [📊 SIDAK](/trainerkontakojk-gif/trainerssuperappvite/wiki/SIDAK)
+- [📞 Telefun](/trainerkontakojk-gif/trainerssuperappvite/wiki/Telefun)
+- [🗄️ Database](/trainerkontakojk-gif/trainerssuperappvite/wiki/Database)
+- [🚢 Deployment](/trainerkontakojk-gif/trainerssuperappvite/wiki/Deployment)
+- [🔐 Security & Access](/trainerkontakojk-gif/trainerssuperappvite/wiki/Security-and-Access)
+- [📈 Operations & Monitoring](/trainerkontakojk-gif/trainerssuperappvite/wiki/Operations-and-Monitoring)
+- [🤝 Contributing](/trainerkontakojk-gif/trainerssuperappvite/wiki/Contributing)
 
 ---
 

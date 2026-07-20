@@ -48,6 +48,14 @@ Untuk perubahan yang menyentuh scoring atau agregasi SIDAK, **wajib** membaca:
 
 Lihat [[Deployment]] untuk panduan deploy ke Railway dan Vercel.
 
+## Agent Workflow
+
+Setiap AI agent WAJIB mengikuti workflow kanonik di [`AGENT_WORKFLOW.md`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/docs/AGENT_WORKFLOW.md) sebelum implementasi.
+
+**Urutan wajib:** instruction hierarchy → task/plan → Wiki (discovery only) → canonical docs → code/schema/tests/git → bandingkan/conflict stop → implement/test → update docs dulu, lalu Wiki jika perlu.
+
+**Wiki hanya untuk discovery/navigation** — bukan source of truth. Update Wiki hanya jika summary, navigasi, atau kontrak publik Wiki berubah; tidak perlu jika Wiki hanya me-link ke docs kanonik.
+
 ## Referensi
 
 - [Source repo](https://github.com/trainerkontakojk-gif/trainerssuperappvite)

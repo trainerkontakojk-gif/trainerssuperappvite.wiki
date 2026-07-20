@@ -12,7 +12,11 @@ Simulasi chat untuk melatih komunikasi tertulis.
 | **Fungsi**    | Interaksi chat dengan AI roleplay konsumen |
 | **Skala**     | Skor review AI 0–100                    |
 | **Akses**     | Semua role dapat simulasi; review: admin, trainer, qa |
-| **Teknis**    | History di `ketik_history`, review via Gemini/OpenRouter fallback |
+| **Teknis**    | History di `ketik_history`, review 5 dimensi, structured prompt data, total prompt budget 100.000 karakter |
+
+KETIK menerima maksimum **20.000 karakter per pesan** tanpa silent truncation. Jika total assembled prompt melebihi budget, hanya konteks provider yang dikompaksi dengan membuang pesan lama secara utuh; full history tetap dipertahankan untuk persistensi dan proses runtime lain.
+
+💬 Lihat halaman [[KETIK]] untuk prompt contract, input bounds, review lifecycle, dan verification snapshot.
 
 ## 2. PDKT (Paham Dulu Kasih Tanggapan)
 

@@ -6,6 +6,7 @@
 - [[Getting-Started|🚀 Getting Started]]
 - [[Architecture|🏗️ Architecture]]
 - [[Modules|📦 Modules]]
+- [[KETIK|💬 KETIK]]
 - [[SIDAK|📊 SIDAK]]
 - [[Telefun|📞 Telefun]]
 - [[Database|🗄️ Database]]

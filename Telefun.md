@@ -90,6 +90,59 @@ Penilaian kualitas suara kini **provider-matched** — evaluator dipilih menyesu
 - **Fail-closed:** jika `TELEFUN_INTERNAL_TOKEN`/`TELEFUN_INTERNAL_URL` tidak ada → error permanen (job tidak di-reschedule diam-diam). Tidak ada Gemini fallback untuk sesi OpenAI.
 - Env: `TELEFUN_INTERNAL_URL` (hanya API), `TELEFUN_INTERNAL_TOKEN` (shared server-only, API + Telefun). Lihat `docs/deployment.md`.
 
+## Profil Komunikasi / Radar
+
+Setelah scoring selesai, sistem membangun **communication profile** dari assessment melalui `buildCommunicationProfileFromAssessment()`. Profile ini ditampilkan sebagai **radar chart** + **metric cards** untuk 5 aspek komunikasi.
+
+### Metrik & Target
+
+| Metrik | Target QA | Arah efektif |
+| ------ | --------- | ------------ |
+| Speaking Rate | 70 (130–150 WPM ideal) | match_target |
+| Intonation | 80 | match_target |
+| Articulation | 90 | match_target |
+| Fillers (↓) | count ≤ 3 / radar guide 20 | lower_raw_is_better |
+| Tone | 85 | match_target |
+
+### Status dari Deviasi Absolut (4 Non-Fillers)
+
+Empat metrik non-Fillers dinilai dari **deviasi absolut** `displayScore` terhadap target:
+
+| Deviasi | Status |
+| ------- | ------ |
+| ≤ 10 | ✅ Baik (good) |
+| ≤ 25 | ⚠️ Cukup (needs_improvement) |
+| > 25 | ❌ Kurang (poor) |
+
+Lihat `getMetricStatus()`.
+
+### Fillers — Radar Burden vs. Kartu
+
+Fillers memiliki dua representasi berbeda di radar dan kartu:
+
+- **Radar (burden, lower_is_better):** `displayScore` dihitung sebagai `count / 15 × 100` (di-clamp ke 100). Target visual radar = **20** (setara count 3). Semakin rendah semakin baik; count 0 = pusat radar (terbaik). Label sumbu: `Fillers (↓)`.
+- **Kartu metrik:** Menampilkan **count mentah** secara dominan, plus contoh kata pengisi (maks 8 chip). Target line: *"maksimal 3 · semakin sedikit semakin baik"*.
+- **Formula burden:** `mapFillerCountToRadarBurden(count)` → `Math.min(100, Math.round((count / 15) * 100))`.
+- **Status count:** ≤ 3 → good, ≤ 5 → needs_improvement, > 5 → poor. Lihat `evaluateFillerCountStatus()`.
+
+### Cache Profile
+
+Profile tersimpan (`assessment.communicationProfile`) divalidasi oleh `enrichAssessmentWithCommunicationProfile()`:
+
+- Struktur harus memuat tepat 5 metrik kanonik sesuai `BENCHMARK_DEFAULTS`.
+- Setiap metrik: `score`, `displayScore`, `targetScore`, `targetDirection`, `verdict`, `feedback` valid (finite number).
+- `targetDirection` dan `evaluationMode` harus cocok dengan definisi terkini.
+- Status harus cocok formula saat ini (non-Fillers via `getMetricStatus`, Fillers via `evaluateFillerCountStatus`).
+- Fillers dipaksa rebuild jika `displayScore` tidak sesuai `mapFillerCountToRadarBurden()` (mencegah skor inverted lama).
+- Profile invalid/stale dibangun ulang deterministik — tanpa migrasi database.
+
+### Referensi Implementasi
+
+- [`packages/types/src/telefun-communication-profile.ts`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/packages/types/src/telefun-communication-profile.ts) — shared contract: benchmark, normalisasi, evaluasi status, pembangunan profile
+- [`VoiceRadarChart.tsx`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/apps/web/src/routes/telefun/components/VoiceRadarChart.tsx) — mapping data radar, target guide Fillers = 20
+- [`VoiceRadarChartInner.tsx`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/apps/web/src/routes/telefun/components/VoiceRadarChartInner.tsx) — render Recharts radar: target-ideal semantics (Fillers lower_is_better); status via shared builder
+- [`VoiceMetricCards.tsx`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/apps/web/src/routes/telefun/components/VoiceMetricCards.tsx) — kartu metrik: count mentah, contoh kata pengisi, tip perbaikan
+
 ## WebSocket Close-Code Mapping
 
 | Code | Makna                                       |

@@ -16,7 +16,7 @@ Simulasi chat untuk melatih komunikasi tertulis.
 
 KETIK menerima maksimum **20.000 karakter per pesan** tanpa silent truncation. Jika total assembled prompt melebihi budget, hanya konteks provider yang dikompaksi dengan membuang pesan lama secara utuh; full history tetap dipertahankan untuk persistensi dan proses runtime lain.
 
-💬 Lihat halaman [💬 KETIK](/trainerkontakojk-gif/trainerssuperappvite/wiki/KETIK) untuk prompt contract, input bounds, review lifecycle, dan verification snapshot.
+💬 Lihat halaman [💬 KETIK](/trainerkontakojk-gif/trainerssuperappvite/wiki/KETIK) untuk prompt contract, input bounds, review lifecycle, dan status implementasi.
 
 ## 2. PDKT (Paham Dulu Kasih Tanggapan)
 

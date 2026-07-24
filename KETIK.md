@@ -4,22 +4,22 @@
 
 ## Fitur Utama
 
-| Fitur | Deskripsi |
-|---|---|
+| Fitur                    | Deskripsi                                                                                                |
+| ------------------------ | -------------------------------------------------------------------------------------------------------- |
 | **AI Consumer Roleplay** | Gemini, OpenRouter, atau DeepSeek memainkan konsumen berdasarkan skenario, persona, identitas, dan skrip |
-| **Custom Scenario** | Trainer dapat mengatur deskripsi skenario, skrip percakapan, persona, identitas, durasi, dan gambar |
-| **Async Review** | Setelah sesi selesai, review AI menilai lima dimensi 0–100 |
-| **History** | Percakapan, timing, provider, token usage, dan hasil review disimpan di `ketik_history` |
-| **Prompt Hardening** | Data skenario dan history diserialisasi terstruktur untuk mengurangi prompt injection dan role confusion |
+| **Custom Scenario**      | Trainer dapat mengatur deskripsi skenario, skrip percakapan, persona, identitas, durasi, dan gambar      |
+| **Async Review**         | Setelah sesi selesai, review AI menilai lima dimensi 0–100                                               |
+| **History**              | Percakapan, timing, provider, token usage, dan hasil review disimpan di `ketik_history`                  |
+| **Prompt Hardening**     | Data skenario dan history diserialisasi terstruktur untuk mengurangi prompt injection dan role confusion |
 
 ## Route dan Akses
 
-| Area | Route | Akses |
-|---|---|---|
-| Landing/settings | `/ketik` | User KETIK terautentikasi |
-| Simulasi | `/ketik/simulation` | User KETIK terautentikasi |
-| History | `/ketik/history` | Sesuai scope role dan ownership |
-| Review | Background API job | Review lifecycle server-side |
+| Area             | Route               | Akses                           |
+| ---------------- | ------------------- | ------------------------------- |
+| Landing/settings | `/ketik`            | User KETIK terautentikasi       |
+| Simulasi         | `/ketik/simulation` | User KETIK terautentikasi       |
+| History          | `/ketik/history`    | Sesuai scope role dan ownership |
+| Review           | Background API job  | Review lifecycle server-side    |
 
 Backend tetap menjadi validator otoritatif untuk seluruh payload KETIK.
 
@@ -42,22 +42,22 @@ Prompt konsumen dibangun di `apps/api/src/services/ketik/consumer-response.ts` d
 
 ### Provider-Aware Policy
 
-| Provider | Temperatur | Kebijakan skrip |
-|---|---:|---|
-| Gemini | `0.82` | Respons percakapan lebih natural/kreatif |
-| OpenRouter / DeepSeek | `0.55` | Strict script reinforcement untuk konsistensi |
+| Provider              | Temperatur | Kebijakan skrip                               |
+| --------------------- | ---------: | --------------------------------------------- |
+| Gemini                |     `0.82` | Respons percakapan lebih natural/kreatif      |
+| OpenRouter / DeepSeek |     `0.55` | Strict script reinforcement untuk konsistensi |
 
 Asimetri ini disengaja dan didokumentasikan; jangan diseragamkan tanpa evidence evaluasi.
 
 ## Input Bounds dan Prompt Budget
 
-| Input | Maksimum |
-|---|---:|
-| Chat message | **20.000 karakter per pesan** |
-| Scenario description | **12.000 karakter** |
-| Scenario script | **20.000 karakter** |
-| Consumer description | **4.000 karakter** |
-| Total assembled prompt | **100.000 karakter** |
+| Input                  |                      Maksimum |
+| ---------------------- | ----------------------------: |
+| Chat message           | **20.000 karakter per pesan** |
+| Scenario description   |           **12.000 karakter** |
+| Scenario script        |           **20.000 karakter** |
+| Consumer description   |            **4.000 karakter** |
+| Total assembled prompt |          **100.000 karakter** |
 
 Kebijakan budget bersifat **application-level dan character-based**, bukan klaim tentang token/context window provider tertentu.
 
@@ -82,17 +82,15 @@ Review KETIK memakai lima dimensi:
 
 Final score dinormalisasi dari rata-rata lima kategori. `resolution_score` nullable agar review lama tetap kompatibel dan tidak menampilkan skor nol palsu.
 
-## Verification Snapshot — 20 Juli 2026
+## Status Implementasi
 
-Perubahan limit dan prompt compaction diverifikasi pada working tree dengan:
+| Area                                   | Status                                                                                                |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Structured prompt / input bounds       | Active on source [`main`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/tree/main)     |
+| Send-while-loading permanent guardrail | Committed as [`8e0bc93`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/commit/8e0bc93) |
+| Canonical docs update                  | Committed as [`c02671d`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/commit/c02671d) |
 
-- **73 focused tests** lulus;
-- full API suite sebelumnya: **1.146 tests** lulus;
-- API dan web TypeScript check lulus;
-- API dan web production build lulus;
-- `git diff --check` bersih.
-
-Status saat dokumentasi ini diperbarui: implementasi ada di working tree dan **belum di-commit atau di-push**.
+Implementasi sudah di-push ke `origin/main`.
 
 ## Navigasi Wiki
 

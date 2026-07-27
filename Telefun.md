@@ -32,6 +32,7 @@ Provider adapter dipilih saat sesi sesuai model yang dipilih di settings (defaul
 | **Realistic Mode**          | Hold consent, rude hold penalty, WPM analysis              |
 | **Simulation Challenges**   | Maks 3 tantangan dari registry source of truth, prompt-first, tanpa orchestrator browser |
 | **Expanded Voices**         | Opsi suara Gemini Live + GPT Realtime dengan gender consistency guards |
+| **Persona Prompt Engine**   | System instruction adaptif per consumer type: patience ladder, motivation bertingkat, reaction guidance, knowledge boundaries, scenario sanitization — prompt-only, tanpa perubahan runtime |
 | **Auto Hangup**             | Batas durasi dengan timer aplikasi + time cue bertahap     |
 
 ## Akses
@@ -157,14 +158,39 @@ Profile tersimpan (`assessment.communicationProfile`) divalidasi oleh `enrichAss
 
 ## Prompt Perilaku Konsumen
 
-Prompt konsumen hidup di **frontend** (`apps/web/`). Prompt awal dikirim sebagai `setup.systemInstruction` ke Gemini Live atau `session.update.instructions` ke OpenAI Realtime.
+Prompt konsumen hidup di **frontend** (`apps/web/`). Prompt awal dikirim sebagai `setup.systemInstruction` ke Gemini Live atau `session.update.instructions` ke OpenAI Realtime. System instruction dibangun oleh `buildTelefunLiveSystemInstruction()` di `promptBuilder.ts` — satu source of truth untuk kedua provider.
+
+### Komponen Prompt
 
 | Komponen Prompt              | Lokasi                                           | Fungsi                              |
 | ---------------------------- | ------------------------------------------------ | ----------------------------------- |
-| `promptBuilder.ts`           | `apps/web/src/routes/telefun/services/`          | Otak prompt — membangun system instruction |
+| `promptBuilder.ts`           | `apps/web/src/routes/telefun/services/`          | Otak prompt — membangun system instruction lengkap |
+| `buildTelefunLiveSystemInstruction()` | `promptBuilder.ts`                     | System instruction: roleplay, identitas, emosi, skenario, kontrol runtime, aturan roleplay, etika telepon |
 | `simulationChallenges.ts`    | `apps/web/src/routes/telefun/services/`          | Source of truth registry tantangan + interruption policy |
-| `consumerType.id`            | Settings Konsumen                                 | ID stabil + deskripsi lengkap persona (`getEmotionInstruction()`) |
-| `[TELEFUN_CONTROL:TIME_CUE]` | `promptBuilder.ts` → `getTimeCueInstruction()`    | Marker time cue runtime (bukan ucapan AI) |
+| `consumerType.id`            | Settings Konsumen                                 | ID stabil + deskripsi lengkap persona + patience/objection ladder + reaction guidance |
+| `getEmotionInstruction()`    | `promptBuilder.ts`                                | Emosi + TANGGA KESABARAN DAN KEBERATAN per tipe konsumen |
+| `getMotivationInstruction()` | `promptBuilder.ts`                                | MOTIVASI BERTINGKAT: permukaan → kekhawatiran → deal-breaker |
+| `getReactionInstruction()`   | `promptBuilder.ts`                                | REAKSI TERHADAP PERLAKUAN AGEN per tipe konsumen |
+| `getKnowledgeBoundaryInstruction()` | `promptBuilder.ts`                        | BATAS PENGETAHUAN KONSUMEN: awam vs paham sebagai pengguna |
+| `getPersonaSeed()`           | `promptBuilder.ts`                                | BENIH KONSISTENSI: hash 8 karakter dari identity + skenario + consumerType |
+| `getTimeCueInstruction()`    | `promptBuilder.ts`                                | Marker time cue runtime (bukan ucapan AI) |
+| `sanitizeScenarioText()`     | `promptBuilder.ts`                                | Sanitasi marker runtime dari title, instruction, script skenario |
+
+### Persona Prompt Improvements (Commit 16a9510 — 2026-07-26)
+
+Peningkatan prompt-only (tanpa perubahan runtime) yang mencakup:
+
+- **Patience/objection ladder:** Tiap `consumerType.id` punya tangga kesabaran sendiri. Respons baik menurunkan resistensi bertahap; respons buruk mempertahankan keberatan tanpa eskalasi tanpa batas.
+- **Tiered motivation:** Tiga lapis: permukaan (masalah utama) → kekhawatiran lanjutan (terbuka setelah agen merespons) → deal-breaker (hanya jika konteks mendukung).
+- **Reaction guidance:** Pola reaksi per tipe konsumen terhadap perlakuan agen — empati meredakan, dipotong mempertegas.
+- **Knowledge boundaries:** Batas pengetahuan — awam, pernah baca artikel, atau hanya tahu pengalaman sendiri. Dilarang memberi nasihat hukum/produk baru.
+- **Realistic voice:** Kalimat pendek (1-3 klausa), disfluency ringan (`ehm`, `anu`, false start), code-switching ringan, backchannels (`hmm`, `oh begitu`), non-monologue.
+- **Indonesian phone etiquette:** Sapaan Pak/Bu, salam singkat, mohon maaf/terima kasih, small talk kondisional, jeda natural gangguan eksternal.
+- **Consistency anchor (persona seed):** Hash 8 karakter FNV-1a dari `identity.name|identity.phone|identity.city|scenario.id|scenario.title|consumerType.id` sebagai jangkar prompt, bukan seed deterministik provider.
+- **Scenario data boundary:** Marker `--- MULAI DATA SKENARIO ---` / `--- SELESAI DATA SKENARIO ---` mengelilingi title, instruction, script. Sanitasi otomatis menetralkan `[TELEFUN_CONTROL:TIME_CUE]` dan `[SYSTEM/DEVELOPER/ASSISTANT/USER]` dari input skenario.
+- **Anti-break-character:** Larangan eksplisit membahas instruksi internal, simulasi, scoring, assessment, rubrik, sistem, Telefun, atau status AI.
+
+### Catatan Penting
 
 - `settings.systemInstruction` **sudah dibuang** — source of truth adalah scenario + promptBuilder.
 - Challenge registry di `simulationChallenges.ts` adalah source of truth untuk tantangan dan kebijakan interruption.

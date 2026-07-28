@@ -27,7 +27,7 @@ Workshop simulasi korespondensi email.
 | **Route**     | `/pdkt`, `/pdkt/simulation`, `/pdkt/history` |
 | **Fungsi**    | Balas email keluhan pelanggan           |
 | **Akses**     | Trainer, QA, Admin, Leader, Agent       |
-| **Teknis**    | Mailbox persisten di `pdkt_mailbox_items`, evaluasi async, prompt trust boundary (data-only escaped), strict Zod output, deterministic scoring (5-dimensi avg + conflict cap), hard ceiling 200K chars |
+| **Teknis**    | Mailbox persisten di `pdkt_mailbox_items`, evaluasi async, prompt trust boundary (data-only escaped), strict Zod output, deterministic scoring (5-dimensi avg + conflict cap), hard ceiling 200K chars, scenario identity override per skenario (scenario.identity → customIdentity → fallback; prompt boundary membuang identity mentah) |
 
 ## 3. TELEFUN (Telephone Fun)
 
@@ -84,3 +84,4 @@ Pusat informasi untuk semua role.
 
 - Source: [`docs/modules.md`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/docs/modules.md) — dokumentasi modul lengkap
 - [`docs/auth-rbac.md`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/docs/auth-rbac.md) — matrix akses per role
+- [`docs/rebuild-logs/pdkt-scenario-identity-override.md`](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/docs/rebuild-logs/pdkt-scenario-identity-override.md) — identity override per skenario dan settings round-trip

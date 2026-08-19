@@ -25,6 +25,7 @@
 | `apps/web`     | Railway                 | **Vercel**          | `pnpm run build:web`       | `pnpm run start:web`       |
 | `apps/api`     | Railway                 | Railway             | `pnpm run build:api`       | `pnpm run start:api`       |
 | `apps/telefun` | Railway                 | Railway             | `pnpm run build:telefun`   | `pnpm run start:telefun`   |
+| `@trainers/scoring-worker` | Railway         | Railway             | `pnpm run build:api`       | `pnpm --filter @trainers/api start:telefun-scoring-worker` |
 
 ## Railway Deployment
 
@@ -36,6 +37,15 @@
 | Build Command    | `pnpm run build:web` | `pnpm run build:api` | `pnpm run build:telefun` |
 | Start Command    | `pnpm run start:web` | `pnpm run start:api` | `pnpm run start:telefun` |
 | Healthcheck Path | `/`                  | `/api/health`        | `/health`                |
+
+#### Scoring Worker (production, sejak 2026-08-19)
+
+| Setting          | Scoring Worker                                             |
+| ---------------- | ---------------------------------------------------------- |
+| Root Directory   | repo root                                                  |
+| Build Command    | `pnpm run build:api`                                       |
+| Start Command    | `pnpm --filter @trainers/api start:telefun-scoring-worker` |
+| Healthcheck      | internal `http://127.0.0.1:9100`, bounded `TELEFUN_INTERNAL_TOKEN` (bukan endpoint publik) |
 
 ### Environment Variables
 
@@ -75,6 +85,20 @@
 | `OPENAI_API_KEY`            | Wajib bila `TELEFUN_OPENAI_ENABLED=true` (hanya di Telefun, tidak ke API/browser) |
 | `TELEFUN_OPENAI_ENABLED`    | `true`/`false` — kill switch OpenAI live + scoring |
 | `TELEFUN_INTERNAL_TOKEN`    | **Wajib untuk provider-matched scoring** — shared server-only secret, nilai SAMA dengan API service, bukan `VITE_` |
+
+#### Scoring Worker Service
+
+Runtime memakai skema env fail-fast yang sama dengan API (`apps/api/src/lib/env.ts`) — kalau ada yang hilang, worker `exit(1)` dan crash-loop.
+
+| Variable | Catatan |
+| -------- | ------- |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Sama dengan API service |
+| `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY` | Sama dengan API service |
+| `GEMINI_API_KEY`, `OPENAI_API_KEY` | Sama dengan API service |
+| `TELEFUN_INTERNAL_URL` | Sama dengan API service (untuk OpenAI assessment internal) |
+| `TELEFUN_INTERNAL_TOKEN` | Sama dengan API + Telefun (health endpoint bounded) |
+| `TELEFUN_SCORING_WORKER_ENABLED` | **Wajib `true`** — tanpa ini runtime berhenti dengan `config_rejected DISABLED` |
+| `TELEFUN_SCORING_WORKER_INTERVAL_MS` / `_BATCH_SIZE` / `_CLAIM_TIMEOUT_SECONDS` / `_HEALTH_PORT` | Tuning opsional (default 30000 / 5 / 120 / 9100) |
 
 ## Vercel Deployment (Backup Frontend)
 

@@ -60,6 +60,16 @@ Isi modal:
 - **Snapshot**: Harga dan kurs disimpan saat request terjadi — histori tidak berubah walau setting di-update
 - **Time Zone**: Default `Asia/Jakarta` (WIB) untuk semua periode
 
+## Telefun Scoring Worker
+
+Service Railway production terpisah sejak 19 Agu 2026 (commit `60bd008`):
+
+- **Start:** `pnpm --filter @trainers/api start:telefun-scoring-worker` → `tsx src/workers/telefun-scoring-worker-runtime.ts`
+- **Health:** internal `http://127.0.0.1:9100` (bounded `TELEFUN_INTERNAL_TOKEN`; bukan endpoint publik)
+- **Loop:** batch 30s default (`TELEFUN_SCORING_WORKER_INTERVAL_MS`), non-overlapping, graceful shutdown dengan atomic claim release
+- **Incident 19 Agu 2026:** crash-loop karena env wajib tidak terpasang di service (validasi fail-fast `apps/api/src/lib/env.ts`) + `TELEFUN_SCORING_WORKER_ENABLED=false`. Fix: mirror env dari API service + set ENABLED=true. Deployment `cae2ac75` RUNNING.
+- **Pantauan:** log batch `[TelefunWorker] Batch: N processed, C completed, R rescheduled, F failed`; sesi stuck `recording_status=pending` (finalize client-side tidak pernah terjadi) akan terus gagal sampai backstop server-side diimplementasikan (deferred 19 Agu 2026).
+
 ## Activity Logs
 
 Modul audit log di `/dashboard/activities`:

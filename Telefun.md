@@ -76,6 +76,13 @@ Deterministic finalization sequence:
 
 Status scoring: `succeeded`, `failed`, `skipped`.
 
+### Scoring Worker & Recording Pipeline (2026-08-19)
+
+- **Scoring worker** sekarang jadi service Railway production terpisah (`@trainers/scoring-worker`, commit `60bd008`) dengan health endpoint internal `127.0.0.1:9100` (bounded `TELEFUN_INTERNAL_TOKEN`), batch loop non-overlapping, graceful shutdown atomic. Runtime fail-fast: env wajib mirror API service + `TELEFUN_SCORING_WORKER_ENABLED=true`.
+- **Recording upload dilakukan browser** langsung ke bucket Supabase `telefun-recordings` (`{userId}/{sessionId}/full_call.webm`), lalu browser memanggil `finalize-recording` → `remux-recording`. Broker Telefun tidak meng-upload; ia hanya men-set status session.
+- **Gap terdiagnosa:** tidak ada backstop server-side untuk `recording_status`. Kalau browser mati/terputus sebelum finalize, session stuck `pending` selamanya (bukti: stuck sejak 13 Jun 2026) dan scoring gagal karena audio tidak ada. Fix (backstop stale-pending) **deferred per keputusan Fajar 19 Agu 2026**.
+- **Bukti produksi 19 Agu 2026:** 2 session sukses end-to-end (`scoring_status=completed`, recording `uploaded`), 3 session lain stuck pending. Worker mengeksekusi scoring dengan benar bila recording tersedia.
+
 ### Provider-Matched Scoring (2026-07-20)
 
 Penilaian kualitas suara kini **provider-matched** — evaluator dipilih menyesuaikan model live session:

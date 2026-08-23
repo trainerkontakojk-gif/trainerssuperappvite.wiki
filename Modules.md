@@ -16,6 +16,8 @@ Simulasi chat untuk melatih komunikasi tertulis.
 
 KETIK menerima maksimum **20.000 karakter per pesan** tanpa silent truncation. Jika total assembled prompt melebihi budget, hanya konteks provider yang dikompaksi dengan membuang pesan lama secara utuh; full history tetap dipertahankan untuk persistensi dan proses runtime lain.
 
+**Evaluasi Edukatif (23 Agu 2026):** review KETIK menghasilkan lapisan edukasi deterministik — AI hanya narasi `diagnosis`/`howToFix`/`exampleRewrite`; backend menentukan label/skor/verdict/`priorityRank`. UI memuat **"3 Prioritas Perbaikan"** + **"Cara Memperbaiki Per Dimensi"**. Kolom `ketik_session_reviews.education` (JSONB nullable) sudah di-apply ke produksi (migration `20260823000000`); fallback rule-based & re-sanitize tetap dipakai untuk histori lama.
+
 💬 Lihat halaman [💬 KETIK](/trainerkontakojk-gif/trainerssuperappvite/wiki/KETIK) untuk prompt contract, input bounds, review lifecycle, dan status implementasi.
 
 ## 2. PDKT (Paham Dulu Kasih Tanggapan)
@@ -28,6 +30,8 @@ Workshop simulasi korespondensi email.
 | **Fungsi**    | Balas email keluhan pelanggan           |
 | **Akses**     | Trainer, QA, Admin, Leader, Agent       |
 | **Teknis**    | Mailbox persisten di `pdkt_mailbox_items`, evaluasi async, prompt trust boundary (data-only escaped), strict Zod output, deterministic scoring (5-dimensi avg + conflict cap), hard ceiling 200K chars, scenario identity override per skenario (scenario.identity → customIdentity → fallback; prompt boundary membuang identity mentah) |
+
+**Evaluasi Edukatif (23 Agu 2026):** `pdkt_history.evaluation.edu` (JSONB nested, tanpa migration) berisi `actionItems` (priorityRank deterministik dari skor dimensi post-failsafe ASC + tie-breaker urutan tetap) + `dimensionTips`/`suggestedRewrite` (narasi AI). Legacy skor rendah sudah di-backfill (3 baris, deterministik, 0 biaya AI) dan terverifikasi visual di UI ("Action Items Prioritas"). Guard `buildPdktEdu` (scoreBreakdown malformed → 100) sudah dikomit & dipush (`9386e0d`/`2b9f264`).
 
 ## 3. TELEFUN (Telephone Fun)
 

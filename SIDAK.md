@@ -18,8 +18,15 @@ Platform analytics untuk memantau performa agent melalui data temuan QA.
 | `/sidak/agents`              | Direktori agent                                     |
 | `/sidak/agents/$id`          | Agent Audit Dossier lengkap dengan quickview        |
 | `/sidak/reports`             | Data vs AI report selection                         |
-| `/sidak/reports-data`        | Filter form + tabel temuan + Excel export           |
+| `/sidak/reports-data`        | Filter Temuan + Rekomendasi, ekspor Excel            |
 | `/sidak/reports-ai`          | AI-powered report generation                        |
+
+## Laporan Data — kontrak tampilan dan ekspor
+
+- Hanya baris temuan riil dengan **Temuan dan Rekomendasi terisi** yang masuk hitungan, pagination, tabel/daftar, serta Excel; phantom tidak ikut. Tabel desktop dan daftar mobile menampilkan isi QA tanpa truncation atau ringkasan AI.
+- Filter Per Layanan dan Per Individu mendukung Parameter dari indikator aktif; Per Individu wajib memilih agen. Bulan berlabel Januari–Desember, default setahun penuh. Saat katalog Parameter belum siap atau gagal, pencarian ditahan dan tersedia retry.
+- File Excel memakai baris yang sama; kolom Rekomendasi diberi header `Seharusnya`. **Format sel belum identik:** tiket dan teks di layar dipangkas spasi, tiket kosong menjadi `-`; Excel masih menyimpan nilai mentah dan tiket kosong menjadi sel kosong.
+- Regresi halaman/unduhan Excel ada di `apps/web/e2e/sidak-reports-data.spec.ts` dengan mock dan guard jaringan fail-closed. Satu unit helper-only untuk Temuan hanya-spasi tetap dipertahankan karena baris tersebut tak mencapai halaman. Lihat [kontrak Workspace Data](https://github.com/trainerkontakojk-gif/trainerssuperappvite/blob/main/docs/SIDAK_LOGIC_AND_SCORING.md#logika-workspace-data-data-report) untuk rincian kanonik.
 
 ## Scoring Engine
 
